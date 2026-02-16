@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <!-- Background -->
+  <rect width="180" height="180" fill="#FF6B35"/>
+  
+  <!-- Letter A for Aliaxpress -->
+  <text x="90" y="120" font-size="100" font-weight="bold" fill="white" text-anchor="middle" font-family="Arial, sans-serif">A</text>
+  
+  <!-- Subtle corner accent -->
+  <circle cx="162" cy="18" r="12" fill="white" opacity="0.8"/>
+</svg>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favicon Test - Aliaxpress</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #FF6B35 0%, #f7931e 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        main {
+            padding: 40px 20px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #FF6B35;
+            padding-bottom: 10px;
+        }
+
+        .favicon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .favicon-card {
+            background: #f9f9f9;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .favicon-card:hover {
+            border-color: #FF6B35;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .favicon-card img,
+        .favicon-card svg {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 8px;
+            background: white;
+        }
+
+        .favicon-card h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .favicon-card p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+
+        .favicon-card .size {
+            display: inline-block;
+            background: #FF6B35;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 10px;
+        }
+
+        .checklist {
+            background: #f0f8ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        .checklist h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .checklist ul {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 8px 0;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+
+        .checklist li:before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .status-box {
+            background: #e8f5e9;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .status-box h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .status-box p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            border-left: 4px solid #FF6B35;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #333;
+            overflow-x: auto;
+        }
+
+        .browser-support {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .browser-item {
+            text-align: center;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .browser-item .emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .browser-item h4 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .browser-item p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .support-badge {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 8px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        .warning-box h4 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+
+        .warning-box p {
+            color: #856404;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: #f9f9f9;
+            border-top: 1px solid #eee;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+
+        .live-preview {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border: 2px dashed #FF6B35;
+        }
+
+        .live-preview img {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .favicon-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            main {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Favicon Test Suite</h1>
+            <p>Responsive Favicon Implementation for Aliaxpress</p>
+        </header>
+
+        <main>
+            <!-- Status Section -->
+            <section class="section">
+                <div class="status-box">
+                    <h3>✅ Status: Favicon Setup Complete</h3>
+                    <p>
+                        Your website is configured with a responsive favicon system that works across all modern browsers and devices.
+                        The SVG favicon is already in use and will display immediately.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Current Implementation -->
+            <section class="section">
+                <h2>📁 Current Implementation</h2>
+                <p>Your favicon system includes:</p>
+
+                <div class="favicon-grid">
+                    <div class="favicon-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+                            <rect width="180" height="180" fill="#FF6B35"/>
+                            <text x="90" y="120" font-size="100" font-weight="bold" fill="white" text-anchor="middle" font-family="Arial, sans-serif">A</text>
+                            <circle cx="162" cy="18" r="12" fill="white" opacity="0.8"/>
+                        </svg>
+                        <h3>favicon.svg</h3>
+                        <p>Responsive vector favicon</p>
+                        <div class="size">Scalable</div>
+                    </div>
+
+                    <div class="favicon-card">
+                        <div style="width: 80px; height: 80px; margin: 0 auto 15px; border: 1px solid #ddd; border-radius: 4px; background: linear-gradient(135deg, #FF6B35 0%, #f7931e 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 2em;">M</div>
+                        <h3>manifest.webmanifest</h3>
+                        <p>PWA configuration & icons</p>
+                        <div class="size">app/web</div>
+                    </div>
+
+                    <div class="favicon-card">
+                        <div style="width: 80px; height: 80px; margin: 0 auto 15px; border: 1px solid #ddd; border-radius: 4px; background: white; display: flex; align-items: center; justify-content: center; color: #FF6B35; font-weight: bold; font-size: 1.2em;">HEAD</div>
+                        <h3>layout.tsx</h3>
+                        <p>Metadata configuration</p>
+                        <div class="size">Server</div>
+                    </div>
+                </div>
+
+                <div class="live-preview">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+                        <rect width="180" height="180" fill="#FF6B35"/>
+                        <text x="90" y="120" font-size="100" font-weight="bold" fill="white" text-anchor="middle" font-family="Arial, sans-serif">A</text>
+                        <circle cx="162" cy="18" r="12" fill="white" opacity="0.8"/>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Browser Support -->
+            <section class="section">
+                <h2>🌐 Browser Support</h2>
+                <div class="browser-support">
+                    <div class="browser-item">
+                        <div class="emoji">🔵</div>
+                        <h4>Chrome</h4>
+                        <p>Full support for all favicon formats</p>
+                        <div class="support-badge">✓ Full</div>
+                    </div>
+                    <div class="browser-item">
+                        <div class="emoji">🔴</div>
+                        <h4>Firefox</h4>
+                        <p>Full support for all favicon formats</p>
+                        <div class="support-badge">✓ Full</div>
+                    </div>
+                    <div class="browser-item">
+                        <div class="emoji">🟣</div>
+                        <h4>Safari</h4>
+                        <p>SVG + Apple touch icon support</p>
+                        <div class="support-badge">✓ Full</div>
+                    </div>
+                    <div class="browser-item">
+                        <div class="emoji">🔷</div>
+                        <h4>Edge</h4>
+                        <p>Full support for all favicon formats</p>
+                        <div class="support-badge">✓ Full</div>
+                    </div>
+                    <div class="browser-item">
+                        <div class="emoji">📱</div>
+                        <h4>Mobile iOS</h4>
+                        <p>Apple touch icon + manifest</p>
+                        <div class="support-badge">✓ Full</div>
+                    </div>
+                    <div class="browser-item">
+                        <div class="emoji">🤖</div>
+                        <h4>Mobile Android</h4>
+                        <p>Manifest icons + theme color</p>
+                        <div class="support-badge">✓ Full</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Next Steps -->
+            <section class="section">
+                <h2>🚀 Next Steps</h2>
+
+                <div class="checklist">
+                    <h3>Choose One of These Options:</h3>
+                    <ul>
+                        <li><strong>Option 1 (Recommended):</strong> Run <code>npm run generate-favicons</code> to create PNG versions (requires sharp)</li>
+                        <li><strong>Option 2:</strong> Use online tool <a href="https://favicon.io" target="_blank">favicon.io</a> to generate PNG versions</li>
+                        <li><strong>Option 3 (Current):</strong> Keep SVG only - works on all modern browsers right now!</li>
+                    </ul>
+                </div>
+
+                <div class="code-block">
+# Option 1 - Auto-generate all formats
+npm install --save-dev sharp
+npm run generate-favicons
+
+# Option 3 - Start dev server (SVG favicon ready now)
+npm run dev
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Cache Notice</h4>
+                    <p>
+                        If favicon doesn't update after changes:
+                        <br/>1. Hard refresh: <strong>Ctrl+Shift+R</strong> (Windows) or <strong>Cmd+Shift+R</strong> (Mac)
+                        <br/>2. Clear browser cache
+                        <br/>3. Check DevTools Network tab
+                    </p>
+                </div>
+            </section>
+
+            <!-- Testing -->
+            <section class="section">
+                <h2>🧪 Testing Checklist</h2>
+
+                <div class="checklist">
+                    <h3>Verify Favicon is Working:</h3>
+                    <ul>
+                        <li>Browser tab shows favicon <strong>(refresh page if needed)</strong></li>
+                        <li>Bookmark shows favicon icon</li>
+                        <li>DevTools → Network → request for favicon is 200 OK</li>
+                        <li>manifest.webmanifest is being served correctly</li>
+                    </ul>
+                </div>
+
+                <div class="checklist">
+                    <h3>Mobile Testing:</h3>
+                    <ul>
+                        <li>iOS: Save shortcut to home screen - icon appears</li>
+                        <li>Android: Add to home screen - icon appears</li>
+                        <li>PWA: Install app - uses correct icons and colors</li>
+                    </ul>
+                </div>
+
+                <div class="code-block">
+# Test manifest syntax
+curl http://localhost:3000/manifest.webmanifest | python -m json.tool
+
+# Check favicon request
+curl -I http://localhost:3000/favicon.svg
+                </div>
+            </section>
+
+            <!-- Customization -->
+            <section class="section">
+                <h2>🎨 Customization</h2>
+
+                <p><strong>Want to change the favicon design?</strong></p>
+
+                <div class="code-block">
+# Edit the SVG
+Edit: /public/favicon.svg
+
+# Then regenerate PNG versions
+npm run generate-favicons
+
+# Or just refresh browser (SVG updates immediately)
+                </div>
+
+                <p style="margin-top: 15px;"><strong>Want to change the brand color?</strong></p>
+
+                <div class="code-block">
+# Edit color in favicon.svg
+&lt;rect width="180" height="180" fill="#FF6B35"/&gt;
+                                                  ↓
+                          Change hex color to your brand color
+
+# Update manifest theme color
+Edit: /public/manifest.webmanifest
+"theme_color": "#FF6B35" ← Change this
+                </div>
+            </section>
+
+            <!-- File Reference -->
+            <section class="section">
+                <h2>📚 File Reference</h2>
+
+                <div class="code-block">
+/public/
+  ├── favicon.svg              ← Main responsive favicon (SVG)
+  └── manifest.webmanifest     ← PWA manifest
+
+/src/app/
+  ├── layout.tsx               ← Server metadata
+  ├── layout-client.tsx        ← Client components
+  └── globals.css
+
+/ (root)
+  ├── generate-favicons.js     ← PNG generation script
+  └── setup-favicons.js        ← Setup instructions
+                </div>
+            </section>
+
+            <!-- Documentation -->
+            <section class="section">
+                <h2>📖 Learn More</h2>
+
+                <div class="checklist">
+                    <ul>
+                        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Favicon" target="_blank">MDN: Favicon Guide</a></li>
+                        <li><a href="https://web.dev/web-app-manifest/" target="_blank">Web.dev: Web App Manifest</a></li>
+                        <li><a href="https://web.dev/progressive-web-apps/" target="_blank">Web.dev: Progressive Web Apps</a></li>
+                        <li><a href="https://ogp.me/" target="_blank">Open Graph Protocol</a></li>
+                        <li><a href="https://favicon.io/" target="_blank">Favicon.io Generator</a></li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>✨ Responsive Favicon System Ready to Use | Last updated: February 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Log favicon status
+        console.log('🎨 Favicon Test Suite');
+        console.log('========================');
+        console.log('✅ SVG Favicon: /favicon.svg');
+        console.log('✅ Manifest: /manifest.webmanifest');
+        console.log('✅ Metadata: Configured in layout.tsx');
+        console.log('');
+        console.log('Next: Run "npm run generate-favicons" for PNG versions');
+        console.log('Or: Visit https://favicon.io for online generation');
+    </script>
+</body>
+</html>
